@@ -1,11 +1,14 @@
-"""Save the current Virginia DWR daily trout stocking table as CSV and HTML."""
+"""Save a rolling two-month Virginia DWR stocking archive as CSV and HTML."""
 
+from calendar import monthrange
 import csv
 from datetime import datetime
 from html import escape
 from io import StringIO
 from pathlib import Path
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 from lxml import html
 
@@ -16,6 +19,17 @@ HTML_PATH = CSV_PATH.with_suffix(".html")
 PUBLIC_DATA_URL = "https://raw.githubusercontent.com/shopaangler/Conditions/main/data"
 SOURCE_HEADERS = ("Date", "County", "Waterbody", "Category", "Species Stocked")
 CSV_HEADERS = ("date", "county", "waterbody", "category", "species_stocked")
+EASTERN = ZoneInfo("America/New_York")
+
+
+def archive_start(end_date):
+    year, month_index = divmod(end_date.year * 12 + end_date.month - 1 - 2, 12)
+    month = month_index + 1
+    return end_date.replace(year=year, month=month, day=min(end_date.day, monthrange(year, month)[1]))
+
+
+def archive_date(day):
+    return f"{day:%B} {day.day}, {day.year}"
 
 
 def cell_text(element):
@@ -23,7 +37,12 @@ def cell_text(element):
 
 
 def parse_stockings(page):
-    tables = html.fromstring(page).xpath('//table[@id="stocking-table"]')
+    document = html.fromstring(page)
+    tables = document.xpath('//table[@id="stocking-table"]')
+    if not tables and document.xpath(
+        '//p[normalize-space(.)="Sorry, no results found for the criteria specified."]'
+    ):
+        return []
     if len(tables) != 1:
         raise ValueError("Expected one DWR stocking table. Existing files were preserved.")
 
@@ -56,7 +75,7 @@ def parse_stockings(page):
     return rows
 
 
-def render_html(rows):
+def render_html(rows, start_label, end_label, archive_url):
     headings = "".join(f'<th scope="col">{escape(label)}</th>' for label in SOURCE_HEADERS)
     body = "\n".join(
         "<tr>" + "".join(f"<td>{escape(value)}</td>" for value in row) + "</tr>"
@@ -82,8 +101,10 @@ def render_html(rows):
 <body>
   <main>
     <h1 id="stocking-title">Virginia Trout Stocking</h1>
-    <p><a href="{SOURCE_URL}">Virginia DWR source</a> ·
+    <p><a id="stocking-source" href="{escape(archive_url)}">Virginia DWR archive</a> ·
       <a href="{PUBLIC_DATA_URL}/{CSV_PATH.name}">View CSV</a></p>
+    <p id="stocking-window">Stocking records from {start_label} through {end_label}.</p>
+    <p id="stocking-empty"{' hidden' if rows else ''}>DWR reported no stockings for this period.</p>
     <div class="table-container" role="region" aria-labelledby="stocking-title" tabindex="0">
       <table>
         <thead><tr>{headings}</tr></thead>
@@ -100,8 +121,11 @@ def render_html(rows):
       .then(markup => {{
         if (!markup) return;
         const parsed = new DOMParser().parseFromString(markup, "text/html");
-        const rows = parsed.querySelectorAll("#stocking-rows > tr");
-        if (!rows.length) return;
+        const windowLabel = parsed.getElementById("stocking-window");
+        const archiveLink = parsed.getElementById("stocking-source");
+        const tableBody = parsed.getElementById("stocking-rows");
+        if (!windowLabel || !archiveLink || !tableBody) return;
+        const rows = tableBody.rows;
         const replacement = document.createDocumentFragment();
         for (const row of rows) {{
           const newRow = replacement.appendChild(document.createElement("tr"));
@@ -110,6 +134,9 @@ def render_html(rows):
           }}
         }}
         document.getElementById("stocking-rows").replaceChildren(replacement);
+        document.getElementById("stocking-window").textContent = windowLabel.textContent;
+        document.getElementById("stocking-source").search = archiveLink.search;
+        document.getElementById("stocking-empty").hidden = rows.length > 0;
       }})
       .catch(() => {{ /* The embedded table remains readable if the request fails. */ }});
   </script>
@@ -119,9 +146,18 @@ def render_html(rows):
 
 
 def main():
-    request = Request(SOURCE_URL, headers={"User-Agent": "Conditions-DWR-Stocking-CSV/1.0"})
+    end_date = datetime.now(EASTERN).date()
+    start_date = archive_start(end_date)
+    start_label = archive_date(start_date)
+    end_label = archive_date(end_date)
+    query = urlencode({"start_date": start_label, "end_date": end_label})
+    archive_url = f"{SOURCE_URL}?{query}"
+    request = Request(archive_url, headers={"User-Agent": "Conditions-DWR-Stocking-CSV/1.0"})
     with urlopen(request, timeout=30) as response:
         rows = parse_stockings(response.read())
+    first_day, last_day = start_date.isoformat(), end_date.isoformat()
+    if any(not first_day <= row[0] <= last_day for row in rows):
+        raise ValueError("DWR returned a stocking outside the requested range. Existing files were preserved.")
 
     output = StringIO(newline="")
     writer = csv.writer(output, lineterminator="\n")
@@ -129,7 +165,10 @@ def main():
     writer.writerows(rows)
 
     CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
-    outputs = ((CSV_PATH, output.getvalue()), (HTML_PATH, render_html(rows)))
+    outputs = (
+        (CSV_PATH, output.getvalue()),
+        (HTML_PATH, render_html(rows, start_label, end_label, archive_url)),
+    )
     for path, content in outputs:
         path.with_suffix(path.suffix + ".tmp").write_text(content, encoding="utf-8", newline="")
     for path, _ in outputs:
