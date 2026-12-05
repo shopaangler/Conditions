@@ -101,8 +101,8 @@ def render_html(rows, start_label, end_label, archive_url):
 <body>
   <main>
     <h1 id="stocking-title">Virginia Trout Stocking</h1>
-    <p><a id="stocking-source" href="{escape(archive_url)}">Virginia DWR archive</a> ·
-      <a href="{PUBLIC_DATA_URL}/{CSV_PATH.name}">View CSV</a></p>
+    <p><a id="stocking-source" href="{escape(archive_url)}" target="_blank" rel="noopener">Virginia DWR archive</a> ·
+      <a href="{PUBLIC_DATA_URL}/{CSV_PATH.name}" target="_blank" rel="noopener">View CSV</a></p>
     <p id="stocking-window">Stocking records from {start_label} through {end_label}.</p>
     <p id="stocking-empty"{' hidden' if rows else ''}>DWR reported no stockings for this period.</p>
     <div class="table-container" role="region" aria-labelledby="stocking-title" tabindex="0">
