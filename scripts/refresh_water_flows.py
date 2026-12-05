@@ -1,4 +1,4 @@
-"""Publish the latest streamflow and gage height for the selected USGS sites."""
+"""Publish streamflow, gage height, and water temperature for the selected USGS sites."""
 
 import csv
 from datetime import datetime
@@ -12,17 +12,17 @@ from zoneinfo import ZoneInfo
 
 
 SITE_IDS = (
-    "USGS-01627500",
-    "USGS-382523078535501", "USGS-382753078513301", "USGS-382150078424001",
-    "USGS-384011078282201", "USGS-381002078094201", "USGS-384239078092901",
-    "USGS-380813077490501", "USGS-382859077474201", "USGS-383951077415001",
-    "USGS-383423077245901",
+    "USGS-02020500", "USGS-02016000", "USGS-02011800", "USGS-02029000",
+    "USGS-02031000", "USGS-02032250", "USGS-02032640", "USGS-01665500",
+    "USGS-01666500", "USGS-01626850", "USGS-01626000",
 )
+PARAMETER_CODES = "00065,00060,00010"
 API_URL = "https://api.waterdata.usgs.gov/ogcapi/v1/collections"
 FAVORITES_URL = (
     "https://waterdata.usgs.gov/favorites/#locationId="
     + ",".join(SITE_IDS)
-    + "&amp;continuous=00060,00065"
+    + "&amp;continuous="
+    + PARAMETER_CODES
 )
 CSV_PATH = Path(__file__).resolve().parents[1] / "data" / "water_flows.csv"
 HTML_PATH = CSV_PATH.with_suffix(".html")
@@ -30,10 +30,12 @@ PUBLIC_DATA_URL = "https://raw.githubusercontent.com/shopaangler/Conditions/main
 CSV_HEADERS = (
     "site_id", "site_name", "site_type", "discharge_cfs", "discharge_observed_at",
     "gage_height_ft", "gage_height_observed_at", "status",
+    "water_temperature_c", "water_temperature_observed_at",
 )
 HTML_HEADERS = (
     "USGS site", "Location", "Site type", "Flow (cfs)", "Flow observed",
     "Gage height (ft)", "Height observed", "Status",
+    "Water temperature (°C)", "Temperature observed",
 )
 EASTERN = ZoneInfo("America/New_York")
 
@@ -69,19 +71,25 @@ def build_rows(locations, observations):
         site = sites[site_id]
         flow = latest.get((site_id, "00060"))
         height = latest.get((site_id, "00065"))
+        temperature = latest.get((site_id, "00010"))
         flow_value, flow_time = measurement_cells(flow)
         height_value, height_time = measurement_cells(height)
+        temperature_value, temperature_time = measurement_cells(temperature)
         if site["site_type_code"] == "GW":
             status = "Groundwater well"
         elif not flow_value:
             status = "Flow unavailable"
-        elif any(item and item[1]["approval_status"] == "Provisional" for item in (flow, height)):
+        elif any(
+            item and item[1]["approval_status"] == "Provisional"
+            for item in (flow, height, temperature)
+        ):
             status = "Provisional"
         else:
             status = flow[1]["approval_status"] or ""
         rows.append((
             site_id, " ".join(site["monitoring_location_name"].split()), site["site_type"],
             flow_value, flow_time, height_value, height_time, status,
+            temperature_value, temperature_time,
         ))
     if not any(row[3] or row[5] for row in rows):
         raise ValueError("USGS returned no stream measurements. Existing files were preserved.")
@@ -104,7 +112,8 @@ def display_time(timestamp):
 def render_html(rows):
     display_rows = [
         (*row[:3], row[3] or "—", display_time(row[4]),
-         row[5] or "—", display_time(row[6]), row[7])
+         row[5] or "—", display_time(row[6]), row[7],
+         row[8] or "—", display_time(row[9]))
         for row in rows
     ]
     headings = "".join(f'<th scope="col">{escape(label)}</th>' for label in HTML_HEADERS)
@@ -134,7 +143,7 @@ def render_html(rows):
     <h1 id="flows-title">Virginia Water Flows</h1>
     <p><a href="{FAVORITES_URL}">USGS monitoring sites</a> ·
       <a href="{PUBLIC_DATA_URL}/{CSV_PATH.name}">View CSV</a></p>
-    <p>Latest USGS readings at the daily refresh. Observation times are shown in Eastern time.</p>
+    <p>Latest USGS readings at each refresh. Observation times are shown in Eastern time.</p>
     <div class="table-container" role="region" aria-labelledby="flows-title" tabindex="0">
       <table>
         <thead><tr>{headings}</tr></thead>
@@ -152,7 +161,8 @@ def render_html(rows):
         if (!markup) return;
         const parsed = new DOMParser().parseFromString(markup, "text/html");
         const rows = parsed.querySelectorAll("#flow-rows > tr");
-        if (!rows.length) return;
+        const columns = document.querySelectorAll(".table-container thead th").length;
+        if (!rows.length || rows[0].cells.length !== columns) return;
         const replacement = document.createDocumentFragment();
         for (const row of rows) {{
           const newRow = replacement.appendChild(document.createElement("tr"));
@@ -173,7 +183,7 @@ def main():
     site_filter = ",".join(SITE_IDS)
     locations = fetch_properties("monitoring-locations", id=site_filter)
     observations = fetch_properties(
-        "latest-continuous", monitoring_location_id=site_filter, parameter_code="00060,00065",
+        "latest-continuous", monitoring_location_id=site_filter, parameter_code=PARAMETER_CODES,
     )
     rows = build_rows(locations, observations)
 
