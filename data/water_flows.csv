@@ -1,0 +1,12 @@
+site_id,site_name,site_type,discharge_cfs,discharge_observed_at,gage_height_ft,gage_height_observed_at,status
+USGS-01627500,"SOUTH RIVER AT HARRISTON, VA",Stream,192,2026-12-05T11:45:00-05:00,2.54,2026-12-05T11:45:00-05:00,Provisional
+USGS-382523078535501,38P 1 SOW 070,Well,,,,,Groundwater well
+USGS-382753078513301,40R 4 SOW 261,Well,,,,,Groundwater well
+USGS-382150078424001,41Q 1,Well,,,,,Groundwater well
+USGS-384011078282201,43T 8 SOW 269,Well,,,,,Groundwater well
+USGS-381002078094201,45P 1 SOW 030,Well,,,,,Groundwater well
+USGS-384239078092901,45T 2 SOW 267,Well,,,,,Groundwater well
+USGS-380813077490501,48P 1 SOW 260,Well,,,,,Groundwater well
+USGS-382859077474201,48R 16 SOW 258,Well,,,,,Groundwater well
+USGS-383951077415001,49T 107 SOW 259,Well,,,,,Groundwater well
+USGS-383423077245901,51S 7,Well,,,,,Groundwater well

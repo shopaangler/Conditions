@@ -1,0 +1,42 @@
+name: Refresh USGS water flows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-water-flows.yml'
+      - 'scripts/refresh_water_flows.py'
+  schedule:
+    - cron: '0 4 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-usgs-water-flows
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the latest USGS observations
+        run: python scripts/refresh_water_flows.py
+      - name: Commit changed water flow data
+        run: |
+          git add -- data/water_flows.csv data/water_flows.html
+          if git diff --cached --quiet -- data/water_flows.csv data/water_flows.html; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh USGS water flow data'
+          git push origin HEAD
