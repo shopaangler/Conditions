@@ -141,8 +141,8 @@ def render_html(rows):
 <body>
   <main>
     <h1 id="flows-title">Virginia Water Flows</h1>
-    <p><a href="{FAVORITES_URL}">USGS monitoring sites</a> ·
-      <a href="{PUBLIC_DATA_URL}/{CSV_PATH.name}">View CSV</a></p>
+    <p><a href="{FAVORITES_URL}" target="_blank" rel="noopener">USGS monitoring sites</a> ·
+      <a href="{PUBLIC_DATA_URL}/{CSV_PATH.name}" target="_blank" rel="noopener">View CSV</a></p>
     <p>Latest USGS readings at each refresh. Observation times are shown in Eastern time.</p>
     <div class="table-container" role="region" aria-labelledby="flows-title" tabindex="0">
       <table>
