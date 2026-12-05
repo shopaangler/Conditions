@@ -34,8 +34,8 @@ jobs:
           python scripts/refresh_trout_stocking.py
       - name: Commit changed stocking data
         run: |
-          git add -- data/trout_stocking.csv
-          if git diff --cached --quiet -- data/trout_stocking.csv; then
+          git add -- data/trout_stocking.csv data/trout_stocking.html
+          if git diff --cached --quiet -- data/trout_stocking.csv data/trout_stocking.html; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'

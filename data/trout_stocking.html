@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virginia Trout Stocking</title>
+  <style>
+    body { margin: 2rem auto; max-width: 72rem; padding: 0 1rem; font: 1rem/1.5 system-ui; color: #182b29; }
+    h1 { line-height: 1.2; }
+    a { color: #075d51; }
+    .table-container { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid #d4e0db; vertical-align: top; }
+    th { background: #edf5f1; }
+    td:first-child { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="stocking-title">Virginia Trout Stocking</h1>
+    <p><a href="https://dwr.virginia.gov/fishing/trout-stocking-schedule/">Virginia DWR source</a> ·
+      <a href="https://raw.githubusercontent.com/shopaangler/Conditions/main/data/trout_stocking.csv">View CSV</a></p>
+    <div class="table-container" role="region" aria-labelledby="stocking-title" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Date</th><th scope="col">County</th><th scope="col">Waterbody</th><th scope="col">Category</th><th scope="col">Species Stocked</th></tr></thead>
+        <tbody id="stocking-rows">
+<tr><td>2026-12-04</td><td>Augusta County</td><td>Back Creek [National Forest Water]</td><td>B</td><td>Rainbow Trout; Brown Trout; Brook Trout</td></tr>
+<tr><td>2026-12-04</td><td>Grayson County</td><td>Big Wilson Creek</td><td>A</td><td>Rainbow Trout; Brown Trout; Tiger Trout</td></tr>
+<tr><td>2026-12-03</td><td>Shenandoah County</td><td>Mill Creek</td><td>B</td><td>Rainbow Trout; Brown Trout; Brook Trout</td></tr>
+<tr><td>2026-12-02</td><td>Henry County</td><td>Smith River (Dam)</td><td>B</td><td>Rainbow Trout</td></tr>
+<tr><td>2026-12-02</td><td>Henry County</td><td>Smith River (Lower)</td><td>A</td><td>Rainbow Trout</td></tr>
+<tr><td>2026-12-02</td><td>Amherst County</td><td>Rocky Row Run [National Forest Water]</td><td>C</td><td>Rainbow Trout</td></tr>
+<tr><td>2026-12-01</td><td>Madison County</td><td>Robinson River [Heritage Day Water]</td><td>A</td><td>Rainbow Trout; Brook Trout</td></tr>
+<tr><td>2026-12-01</td><td>Scott County</td><td>Big Stony Creek</td><td>B</td><td>Rainbow Trout</td></tr>
+<tr><td>2026-11-30</td><td>Montgomery County</td><td>Craig Creek [National Forest Water]</td><td>B</td><td>Rainbow Trout</td></tr>
+<tr><td>2026-11-30</td><td>Rockbridge County</td><td>Mill Creek [National Forest Water]</td><td>A</td><td>Brown Trout; Brook Trout</td></tr>
+<tr><td>2026-11-30</td><td>Wythe County</td><td>Cripple Creek (Collins Cove) [National Forest Water]</td><td>A</td><td>Rainbow Trout</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    // Load the current snapshot even when GitHub Pages has an older deployment.
+    fetch("https://raw.githubusercontent.com/shopaangler/Conditions/main/data/trout_stocking.html", { cache: "no-cache" })
+      .then(response => response.ok ? response.text() : "")
+      .then(markup => {
+        if (!markup) return;
+        const parsed = new DOMParser().parseFromString(markup, "text/html");
+        const rows = parsed.querySelectorAll("#stocking-rows > tr");
+        if (!rows.length) return;
+        const replacement = document.createDocumentFragment();
+        for (const row of rows) {
+          const newRow = replacement.appendChild(document.createElement("tr"));
+          for (const cell of row.cells) {
+            newRow.insertCell().textContent = cell.textContent;
+          }
+        }
+        document.getElementById("stocking-rows").replaceChildren(replacement);
+      })
+      .catch(() => { /* The embedded table remains readable if the request fails. */ });
+  </script>
+</body>
+</html>
