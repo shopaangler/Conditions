@@ -1,4 +1,8 @@
 date,county,waterbody,category,species_stocked
+2026-12-08,Albemarle County,Scottsville Lake (Was Named: Mink Creek Reservoir),A,Rainbow Trout
+2026-12-08,Botetourt County,Jennings Creek [Heritage Day Water] [National Forest Water],A,Rainbow Trout; Brook Trout
+2026-12-08,Botetourt County,North Creek [National Forest Water],B,Rainbow Trout; Brook Trout
+2026-12-08,Botetourt County,Middle Creek [National Forest Water],B,Rainbow Trout; Brook Trout
 2026-12-07,Roanoke County,Roanoke River (Salem),A,Rainbow Trout; Brook Trout
 2026-12-07,Botetourt County,Roaring Run [National Forest Water],B,Rainbow Trout; Brook Trout
 2026-12-07,Albemarle County,Mint Springs Lake (Upper),A,Rainbow Trout
@@ -124,8 +128,3 @@ date,county,waterbody,category,species_stocked
 2026-10-09,Dickenson County,Russell Fork River (Bartlick),A,Rainbow Trout
 2026-10-09,Dickenson County,Russell Fork River (Haysi),B,Rainbow Trout
 2026-10-09,Dickenson County,Pound River (Flannagan Dam),A,Rainbow Trout
-2026-10-08,Bath County,Jackson River (Hidden Valley) [National Forest Water],A,Rainbow Trout; Brown Trout
-2026-10-08,Tazewell County,Lake Witten [Heritage Day Water],A,Rainbow Trout; Brown Trout; Tiger Trout
-2026-10-08,Lee County,Hardy Creek [Delayed Harvest Water],DH,Rainbow Trout
-2026-10-08,Lee County,Indian Creek [Delayed Harvest Water],DH,Rainbow Trout
-2026-10-08,Lee County,Martins Creek,A,Rainbow Trout
