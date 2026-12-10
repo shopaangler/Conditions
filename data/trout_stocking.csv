@@ -1,4 +1,5 @@
 date,county,waterbody,category,species_stocked
+2026-12-09,Giles County,Big Stoney Creek [National Forest Water],A,Rainbow Trout
 2026-12-08,Albemarle County,Scottsville Lake (Was Named: Mink Creek Reservoir),A,Rainbow Trout
 2026-12-08,Botetourt County,Jennings Creek [Heritage Day Water] [National Forest Water],A,Rainbow Trout; Brook Trout
 2026-12-08,Botetourt County,North Creek [National Forest Water],B,Rainbow Trout; Brook Trout
@@ -116,15 +117,3 @@ date,county,waterbody,category,species_stocked
 2026-10-13,Russell County,Big Cedar Creek,A,Rainbow Trout
 2026-10-13,Augusta County,Elkhorn Lake [National Forest Water],A,Rainbow Trout
 2026-10-10,Wythe County,Wytheville Community College Pond,B,Rainbow Trout
-2026-10-09,Franklin County,Pigg River (stocked for youth event on 10/5),A,Rainbow Trout; Brook Trout
-2026-10-09,Bath County,Douthat Lake & Wilson Creek [FFA],+,Rainbow Trout; Brown Trout
-2026-10-09,Bath County,Bullpasture River,A,Rainbow Trout; Brown Trout
-2026-10-09,Highland County,Bullpasture River,A,Rainbow Trout; Brown Trout
-2026-10-09,Albemarle County,Mint Springs Lake (Upper),A,Brown Trout
-2026-10-09,Floyd County,Burkes Fork,A,Rainbow Trout; Brown Trout; Tiger Trout
-2026-10-09,Floyd County,Little River,A,Rainbow Trout
-2026-10-09,Carroll County,Crooked Creek,A,Rainbow Trout
-2026-10-09,Carroll County,Little Reed Island Creek,A,Rainbow Trout; Brown Trout; Tiger Trout
-2026-10-09,Dickenson County,Russell Fork River (Bartlick),A,Rainbow Trout
-2026-10-09,Dickenson County,Russell Fork River (Haysi),B,Rainbow Trout
-2026-10-09,Dickenson County,Pound River (Flannagan Dam),A,Rainbow Trout
