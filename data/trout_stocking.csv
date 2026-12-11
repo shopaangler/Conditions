@@ -1,4 +1,8 @@
 date,county,waterbody,category,species_stocked
+2026-12-10,Frederick County,Clearbrook Lake,A,Rainbow Trout; Brown Trout; Brook Trout
+2026-12-10,Frederick County,Winchester Lake (Wilkins Lake),A,Rainbow Trout; Brown Trout; Brook Trout
+2026-12-10,Washington County,Tennessee Laurel,A,Brown Trout
+2026-12-10,Washington County,Whitetop Laurel (Upper) [National Forest Water],A,Brown Trout
 2026-12-09,Giles County,Big Stoney Creek [National Forest Water],A,Rainbow Trout
 2026-12-08,Albemarle County,Scottsville Lake (Was Named: Mink Creek Reservoir),A,Rainbow Trout
 2026-12-08,Botetourt County,Jennings Creek [Heritage Day Water] [National Forest Water],A,Rainbow Trout; Brook Trout
@@ -116,4 +120,3 @@ date,county,waterbody,category,species_stocked
 2026-10-13,Patrick County,Rockcastle Creek,B,Rainbow Trout; Brown Trout
 2026-10-13,Russell County,Big Cedar Creek,A,Rainbow Trout
 2026-10-13,Augusta County,Elkhorn Lake [National Forest Water],A,Rainbow Trout
-2026-10-10,Wythe County,Wytheville Community College Pond,B,Rainbow Trout
