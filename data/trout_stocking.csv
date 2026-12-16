@@ -1,4 +1,6 @@
 date,county,waterbody,category,species_stocked
+2026-12-15,Albemarle County,Scottsville Lake (Was Named: Mink Creek Reservoir),A,Rainbow Trout
+2026-12-15,Franklin County,Runnett Bag Creek,B,Rainbow Trout; Brook Trout
 2026-12-14,Amherst County,Pedlar River (Upper) [Heritage Day Water] [National Forest Water],B,Rainbow Trout
 2026-12-11,Rockingham County,North Fork Shenandoah River,B,Rainbow Trout; Brown Trout; Brook Trout
 2026-12-10,Frederick County,Clearbrook Lake,A,Rainbow Trout; Brown Trout; Brook Trout
@@ -109,7 +111,3 @@ date,county,waterbody,category,species_stocked
 2026-10-16,Warren County,Passage Creek [Delayed Harvest Water],DH,Brown Trout
 2026-10-16,Albemarle County,Sugar Hollow Reservoir,A,Rainbow Trout; Brook Trout
 2026-10-16,City of Norton,Norton Reservoir (Upper),B,Rainbow Trout
-2026-10-15,Rockingham County,South River (Grottoes),A,Rainbow Trout; Brown Trout
-2026-10-15,Augusta County,South River (Ridgeview Park),A,Brown Trout
-2026-10-15,Smyth County,Staley Creek,A,Rainbow Trout
-2026-10-15,Smyth County,Middle Fork Holston River (Upper),B,Rainbow Trout
