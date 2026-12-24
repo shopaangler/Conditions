@@ -1,4 +1,5 @@
 date,county,waterbody,category,species_stocked
+2026-12-23,Bath County,Jackson River (Hidden Valley) [National Forest Water],A,Rainbow Trout; Brown Trout; Brook Trout; Tiger Trout
 2026-12-22,Rockbridge County,Irish Creek [National Forest Water],B,Rainbow Trout
 2026-12-21,Page County,Hawksbill Creek [Heritage Day Water],A,Rainbow Trout; Brown Trout; Brook Trout; Tiger Trout
 2026-12-18,Augusta County,North River (Gorge) [National Forest Water],B,Rainbow Trout; Brown Trout; Brook Trout
@@ -89,7 +90,3 @@ date,county,waterbody,category,species_stocked
 2026-10-26,Augusta County,Braley Pond [National Forest Water],A,Brown Trout
 2026-10-25,Patrick County,Ararat River,B,Rainbow Trout
 2026-10-25,Patrick County,Clarks Creek,B,Rainbow Trout
-2026-10-23,Roanoke County,Tinker Creek [Heritage Day Water],A,Rainbow Trout; Brook Trout
-2026-10-23,Roanoke County,Glade Creek,A,Rainbow Trout; Brook Trout
-2026-10-23,Bath County,Douthat Lake & Wilson Creek [FFA],+,Brown Trout
-2026-10-23,Shenandoah County,Stony Creek,A,Brown Trout
