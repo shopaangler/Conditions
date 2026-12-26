@@ -1,4 +1,5 @@
 date,county,waterbody,category,species_stocked
+2026-12-25,Statewide,No Stockings Today,,
 2026-12-24,Statewide,No Stockings Today,,
 2026-12-23,Bath County,Jackson River (Hidden Valley) [National Forest Water],A,Rainbow Trout; Brown Trout; Brook Trout; Tiger Trout
 2026-12-22,Rockbridge County,Irish Creek [National Forest Water],B,Rainbow Trout
@@ -89,5 +90,3 @@ date,county,waterbody,category,species_stocked
 2026-10-26,Washington County,Big Tumbling Creek [FFA],A,Rainbow Trout
 2026-10-26,Augusta County,North River (Tail) [Delayed Harvest Water] [National Forest Water],DH,Brown Trout
 2026-10-26,Augusta County,Braley Pond [National Forest Water],A,Brown Trout
-2026-10-25,Patrick County,Ararat River,B,Rainbow Trout
-2026-10-25,Patrick County,Clarks Creek,B,Rainbow Trout
